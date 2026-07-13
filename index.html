@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tantra | We Move</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Minimal Navigation -->
+    <header id="masthead">
+      <div class="header-content-container">
+        <a class="logo-container magnetic" href="#">
+          <img src="/images/tantra/TANTRA_V03-1.png" alt="Tantra Logo">
+        </a>
+        <div class="menu-icon-container magnetic">
+          <div class="menu-lines">
+            <span class="line line-1"></span>
+            <span class="line line-2"></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-wrapper">
+      
+      <!-- 1. HERO SECTION -->
+      <section class="hero-section">
+        
+        <!-- Bottom Layer: Team Photo -->
+        <div class="hero-bg-image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; opacity: 0;">
+          <img src="/images/hero-bg.jpg" alt="Tantra Team" style="filter: grayscale(100%) brightness(0.6); width: 100%; height: 100%; object-fit: cover;">
+        </div>
+
+        <!-- Middle Layer: WebGL Canvas (Mint + Noise) -->
+        <div class="canvas-wrapper" style="background-color: #B5FFDD; position: absolute; top:0; left:0; width: 100%; height: 100%; z-index: 1;">
+          <canvas id="webgl-canvas"></canvas>
+        </div>
+
+        <!-- Top Layer: SVG Overlay with Mask (Black Screen initially) -->
+        <div class="masks-svgs-container" style="position: absolute; top:0; left:0; width: 100%; height: 100%; z-index: 2; pointer-events: none;">
+          <svg class="mask-svg" width="100%" height="100%" viewBox="0 0 1440 750" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <mask id="hero-mask">
+                <rect width="1440" height="750" fill="white" />
+                <g id="mask-group" style="transform-origin: 720px 375px;">
+                  <text class="hero-letter l-1" opacity="0" x="265" y="50%" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="280px" fill="black" text-anchor="middle" dominant-baseline="middle">T</text>
+                  <text class="hero-letter l-2" opacity="0" x="445" y="50%" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="280px" fill="black" text-anchor="middle" dominant-baseline="middle">A</text>
+                  <text class="hero-letter l-3" opacity="0" x="635" y="50%" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="280px" fill="black" text-anchor="middle" dominant-baseline="middle">&#x0418;</text>
+                  <text class="hero-letter l-4" opacity="0" x="815" y="50%" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="280px" fill="black" text-anchor="middle" dominant-baseline="middle">T</text>
+                  <text class="hero-letter l-5" opacity="0" x="995" y="50%" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="280px" fill="black" text-anchor="middle" dominant-baseline="middle">R</text>
+                  <text class="hero-letter l-6" opacity="0" x="1175" y="50%" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="280px" fill="black" text-anchor="middle" dominant-baseline="middle">A</text>
+                </g>
+              </mask>
+            </defs>
+            
+            <g mask="url(#hero-mask)">
+              <!-- This Black rect covers the Mint canvas, making the screen pitch black. -->
+              <rect id="hero-black-rect" width="1440" height="750" fill="black" />
+            </g>
+          </svg>
+        </div>
+        <!-- Hero Text Elements that fade out on scroll -->
+        <div class="hero-overlay-text">
+          <h2 class="hero-subtext fade-out">We Move&reg;</h2>
+
+        </div>
+        <div class="scroll-indicator fade-out">SCROLL TO EXPLORE</div>
+      </section>
+
+      <!-- 1.5 MOVE EDITORIAL GRID SECTION -->
+      <section class="move-grid-section pinned-section">
+        <!-- Continuous Fullscreen Video -->
+        <video class="move-grid-bg-video" src="/videos/tantra-ad.mp4" poster="/images/hero-bg.jpg" autoplay loop muted playsinline></video>
+        
+        <!-- LAYER 1: MASKING (Mix-blend-mode: multiply) -->
+        <div class="move-grid-frame mask-layer">
+          <div class="grid-panel panel-m"></div>
+          <div class="grid-column-center">
+            <div class="grid-panel panel-n"></div>
+            <div class="grid-panel panel-o"></div>
+          </div>
+          <div class="grid-panel panel-v"></div>
+          <div class="grid-panel panel-e"></div>
+        </div>
+
+        <!-- LAYER 2: BORDERS & UI (Pointer-events: none for borders, active for hover areas) -->
+        <div class="move-grid-frame ui-layer">
+          <div class="grid-panel panel-m magnetic-hover">
+            <div class="massive-letter">M</div>
+            <span class="corner-label top-left fade-in">TANTRA&reg;</span>
+            <span class="corner-label bottom-left fade-in">WE</span>
+          </div>
+          <div class="grid-column-center">
+            <div class="grid-panel panel-n magnetic-hover">
+              <div class="massive-letter flipped-n">&#x0418;</div>
+            </div>
+            <div class="grid-panel panel-o magnetic-hover">
+              <div class="massive-letter">O</div>
+            </div>
+          </div>
+          <div class="grid-panel panel-v magnetic-hover">
+            <div class="massive-letter">V</div>
+          </div>
+          <div class="grid-panel panel-e magnetic-hover">
+            <div class="massive-letter">E</div>
+            <div class="hamburger-placeholder fade-in">
+              <div class="menu-lines">
+                <span class="line line-1"></span>
+                <span class="line line-2"></span>
+              </div>
+            </div>
+            <span class="corner-label bottom-right fade-in">MOVE&reg;</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. INTRODUCTION (BBDO Style) -->
+      <section class="intro-section dark-bg pinned-section">
+        <div class="intro-grid-bbdo">
+          
+          <!-- LEFT COLUMN: Massive Typography & Inline Media -->
+          <div class="intro-left-bbdo">
+            <div class="bbdo-line">
+              <span class="bbdo-text reveal-bbdo">NOTHING</span>
+              <div class="bbdo-pill-media reveal-bbdo">
+                <video src="/videos/Ajmi product launch.mov" autoplay loop muted playsinline></video>
+              </div>
+            </div>
+            <div class="bbdo-line">
+              <span class="bbdo-text reveal-bbdo">MOVES</span>
+              <span class="bbdo-text reveal-bbdo">UNTIL</span>
+            </div>
+            <div class="bbdo-line">
+              <div class="bbdo-pill-media reveal-bbdo">
+                <video src="/videos/asianpaints hightlight .mp4" autoplay loop muted playsinline></video>
+              </div>
+              <span class="bbdo-text reveal-bbdo">AN</span>
+              <span class="bbdo-text reveal-bbdo">IDEA</span>
+            </div>
+            <div class="bbdo-line">
+              <span class="bbdo-text reveal-bbdo">DOES.</span>
+              <div class="bbdo-pill-media reveal-bbdo">
+                <video src="/videos/for pr.mov" autoplay loop muted playsinline></video>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Paragraphs & CTA -->
+          <div class="intro-right-bbdo">
+            <div class="intro-right-content">
+              <p class="bbdo-paragraph reveal-bbdo-right">Ideas have never been still.<br>They challenge. They disrupt. They evolve.</p>
+              <p class="bbdo-paragraph reveal-bbdo-right">At Tantra, we create movement that reshapes businesses, influences culture, and builds brands that matter.</p>
+              <p class="bbdo-paragraph reveal-bbdo-right">Because progress isn't measured by how fast you move. It's measured by what you move.</p>
+              
+              <div class="bbdo-cta reveal-bbdo-right">
+                <a href="#" class="btn-pill-mint">CONTACT US</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
+
+
+
+      <!-- 6. WORK WITH PURPOSE (Cinematic Sequence) -->
+      <section class="purpose-story-section">
+        
+        <!-- Pinned Container to hold all phases -->
+        <div class="purpose-pinned-container">
+          
+          <!-- Phase 5-7: 3D Monolith WebGL Scene (Behind text but above videos when active) -->
+          <div class="monolith-webgl-layer">
+            <canvas id="monolith-canvas"></canvas>
+          </div>
+
+          <!-- Phase 1, 2, 3: Cinematic Text Masks -->
+          <div class="cinematic-masks-layer">
+            
+            <!-- Videos -->
+            <video class="purpose-video pv-1" src="/videos/Ajmi product launch.mov" autoplay loop muted playsinline></video>
+            <video class="purpose-video pv-2" src="/videos/for pr.mov" autoplay loop muted playsinline></video>
+            <video class="purpose-video pv-3" src="/videos/asianpaints hightlight .mp4" autoplay loop muted playsinline></video>
+            
+            <!-- Black overlay with White Text (mix-blend-mode: multiply) -->
+            <div class="text-mask-overlay">
+              <h1 class="mask-text m-work">WORK</h1>
+              <h1 class="mask-text m-with">WITH</h1>
+              <h1 class="mask-text m-purpose">PURPOSE</h1>
+            </div>
+
+          </div>
+
+          <!-- Phase 4: Philosophy Text Over Fullscreen Video -->
+          <div class="purpose-philosophy-layer">
+            <h2 class="phil-statement ps-1">Movement without purpose is only motion.</h2>
+            <h2 class="phil-statement ps-2">Purpose transforms movement into impact.</h2>
+            <h2 class="phil-statement ps-3">That's how we move.</h2>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 7. THE NOISE -->
+      <section class="noise-section dark-bg">
+        <div class="noise-graphic">
+          <!-- Large flipped N graphic -->
+          <svg viewBox="0 0 100 100" class="flipped-n-svg">
+            <text x="50" y="50" text-anchor="middle" dominant-baseline="central">&#x0418;</text>
+          </svg>
+        </div>
+        <div class="noise-content">
+          <h2 class="glitch-text">Every movement<br>begins with Noise.</h2>
+          <div class="noise-list">
+            <span class="reveal-up">Not loud.</span>
+            <span class="reveal-up">Not chaotic.</span>
+            <span class="reveal-up">Meaningful.</span>
+            <span class="reveal-up">Intentional.</span>
+          </div>
+          <p class="reveal-up">The Noise of Tantra is curiosity. It's courage. It's disruption. It's the willingness to question what already exists.</p>
+          <p class="reveal-up">Only then can something better emerge.</p>
+          <p class="reveal-up subtle-text">The flipped "N" in the logo symbolizes "Noise"—energy, disruption, movement, and purposeful progress.</p>
+        </div>
+      </section>
+
+      <!-- 8. LIVING STRATEGY NETWORK -->
+      <section class="strategy-network-section">
+        <div class="strategy-pinned-container">
+          
+          <!-- 3D WebGL Scene -->
+          <div class="strategy-webgl-layer">
+            <canvas id="strategy-canvas"></canvas>
+          </div>
+
+          <!-- Typography Layer -->
+          <div class="strategy-typography-layer">
+            <h2 class="strat-hero-text">Strategy is never static.</h2>
+            <h3 class="strat-seq-text s-seq-1">Strategy isn't a plan.</h3>
+            <h3 class="strat-seq-text s-seq-2">It's a living system.</h3>
+            <h3 class="strat-seq-text s-seq-3">It adapts.</h3>
+            <h3 class="strat-seq-text s-seq-4">It evolves.</h3>
+            <h3 class="strat-seq-text s-seq-5">It never stands still.</h3>
+          </div>
+
+          <!-- Hover UI Layer -->
+          <div class="strategy-hover-ui" id="hover-ui">
+            <video class="hover-video" id="hover-video" src="/videos/Ajmi product launch.mov" autoplay loop muted playsinline></video>
+            <div class="hover-label" id="hover-label">NODE</div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 9. SERVICES -->
+      <section class="services-section dark-bg">
+        <h2 class="section-label">We move brands forward.</h2>
+        <div class="services-list">
+          
+          <div class="service-item magnetic">
+            <div class="service-title">Strategy</div>
+            <div class="service-desc">Finding clarity before making noise.</div>
+            <div class="service-hover-img">
+              <img src="/images/tantra/1.png" alt="Strategy">
+            </div>
+          </div>
+          
+          <div class="service-item magnetic">
+            <div class="service-title">Identity</div>
+            <div class="service-desc">Designing brands people instantly recognize.</div>
+            <div class="service-hover-img">
+              <img src="/images/tantra/3.png" alt="Identity">
+            </div>
+          </div>
+          
+          <div class="service-item magnetic">
+            <div class="service-title">Content</div>
+            <div class="service-desc">Creating stories people choose to remember.</div>
+            <div class="service-hover-img">
+              <img src="/images/tantra/4.png" alt="Content">
+            </div>
+          </div>
+
+          <div class="service-item magnetic">
+            <div class="service-title">Digital</div>
+            <div class="service-desc">Building experiences that people feel—not just use.</div>
+            <div class="service-hover-img">
+              <img src="/images/tantra/5.png" alt="Digital">
+            </div>
+          </div>
+
+          <div class="service-item magnetic">
+            <div class="service-title">Growth</div>
+            <div class="service-desc">Turning creativity into measurable business impact.</div>
+            <div class="service-hover-img">
+              <img src="/images/tantra/1.png" alt="Growth">
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 9. 3D PORTFOLIO GALLERY -->
+      <section class="portfolio-3d-section dark-bg">
+        <div class="portfolio-pinned-container">
+          
+          <!-- Intro Text Layer -->
+          <div class="portfolio-intro-layer">
+            <h2 class="portfolio-huge-text">EVERY BRAND<br>MOVES DIFFERENTLY.</h2>
+            <p class="portfolio-subhead">Because every challenge deserves its own direction.</p>
+          </div>
+
+          <!-- CSS 3D Camera & World -->
+          <div class="portfolio-camera">
+            <div class="portfolio-world">
+              
+              <!-- Project 1 -->
+              <div class="project-panel" data-z="1000" data-x="-30" data-y="-10">
+                <div class="panel-media">
+                  <video src="/videos/asianpaints hightlight .mp4" loop muted playsinline></video>
+                </div>
+                <div class="panel-info">
+                  <h3>ASIAN PAINTS</h3>
+                  <p class="industry">Interior & Lifestyle</p>
+                  <p class="philosophy">Coloring narratives.</p>
+                </div>
+              </div>
+
+              <!-- Project 2 -->
+              <div class="project-panel" data-z="2000" data-x="20" data-y="15">
+                <div class="panel-media">
+                  <video src="/videos/Ajmi product launch.mov" loop muted playsinline></video>
+                </div>
+                <div class="panel-info">
+                  <h3>AJMI FOODS</h3>
+                  <p class="industry">FMCG</p>
+                  <p class="philosophy">Tradition meets scale.</p>
+                </div>
+              </div>
+
+              <!-- Project 3 -->
+              <div class="project-panel" data-z="3000" data-x="-15" data-y="20">
+                <div class="panel-media">
+                  <video src="/videos/KAVITHA ITI ANCHOR.mov" loop muted playsinline></video>
+                </div>
+                <div class="panel-info">
+                  <h3>KAVITHA EXAL</h3>
+                  <p class="industry">Education</p>
+                  <p class="philosophy">Empowering futures.</p>
+                </div>
+              </div>
+
+              <!-- Project 4 -->
+              <div class="project-panel" data-z="4000" data-x="30" data-y="-5">
+                <div class="panel-media">
+                  <video src="/videos/Fluence International Ad .mp4" loop muted playsinline></video>
+                </div>
+                <div class="panel-info">
+                  <h3>FLUENCE INT.</h3>
+                  <p class="industry">Global Trade</p>
+                  <p class="philosophy">Moving beyond borders.</p>
+                </div>
+              </div>
+
+              <!-- Project 5 -->
+              <div class="project-panel" data-z="5000" data-x="-25" data-y="-20">
+                <div class="panel-media">
+                  <video src="/videos/Gods Plan Theater ad .mp4" loop muted playsinline></video>
+                </div>
+                <div class="panel-info">
+                  <h3>GODS PLAN</h3>
+                  <p class="industry">Apparel</p>
+                  <p class="philosophy">Streetwear redefined.</p>
+                </div>
+              </div>
+
+              <!-- Project 6 -->
+              <div class="project-panel" data-z="6000" data-x="10" data-y="5">
+                <div class="panel-media">
+                  <video src="/videos/RK THEATER AD.mov" loop muted playsinline></video>
+                </div>
+                <div class="panel-info">
+                  <h3>RK WEDDING</h3>
+                  <p class="industry">Luxury</p>
+                  <p class="philosophy">Crafting moments.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          
+          <!-- End Transition Layer -->
+          <div class="portfolio-outro-layer">
+            <h2 class="portfolio-move-text">MOVE</h2>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 10. FULLSCREEN CASE STUDY OVERLAY -->
+      <div class="fullscreen-case-study" id="case-study-modal">
+        <div class="case-study-close" id="case-study-close">BACK TO GALAXY</div>
+        <div class="case-study-content">
+          <div class="cs-media">
+            <!-- Injected by JS -->
+          </div>
+          <div class="cs-details">
+            <h2 id="cs-title">Brand Name</h2>
+            <h4 id="cs-industry">Industry</h4>
+            <p id="cs-philosophy">Philosophy</p>
+            <div class="cs-body">
+              <p>We designed a complete end-to-end strategic rollout for this campaign, emphasizing movement, digital integration, and experiential marketing.</p>
+            </div>
+            <a href="#" class="primary-btn">VIEW FULL CASE STUDY</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11. CULTURE -->
+      <section class="culture-section light-bg">
+        <div class="culture-bg-wrap grayscale-to-color">
+          <img src="/images/tantra/Tantra brandbook-46.jpg" alt="Culture">
+        </div>
+        <div class="culture-content">
+          <h2 class="huge-text outline-text">We move together.</h2>
+          <div class="culture-body">
+            <p class="reveal-up">Great work has never been created alone. It grows through collaboration.</p>
+            
+        <div class="client-marquee-container reveal-up">
+          <div class="client-marquee-track">
+            <!-- Double the logos to ensure seamless looping -->
+            <img src="/images/clints/ajmi logo.png" alt="Ajmi">
+            <img src="/images/clints/akeeka logo.png" alt="Akeeka">
+            <img src="/images/clints/Asian Paints logo.png" alt="Asian Paints" class="keep-small">
+            <img src="/images/clints/gods plan.png" alt="Gods Plan">
+            <img src="/images/clints/kudumbasree.png" alt="PocketMart">
+            <img src="/images/clints/FACEx-logo.webp" alt="FACEx" class="keep-small">
+            <img src="/images/clints/Kavitha (institute) png 2-01.png" alt="Kavitha">
+            
+            <img src="/images/clints/ajmi logo.png" alt="Ajmi">
+            <img src="/images/clints/akeeka logo.png" alt="Akeeka">
+            <img src="/images/clints/Asian Paints logo.png" alt="Asian Paints" class="keep-small">
+            <img src="/images/clints/gods plan.png" alt="Gods Plan">
+            <img src="/images/clints/kudumbasree.png" alt="PocketMart">
+            <img src="/images/clints/FACEx-logo.webp" alt="FACEx" class="keep-small">
+            <img src="/images/clints/Kavitha (institute) png 2-01.png" alt="Kavitha">
+          </div>
+        </div>
+
+            <h3 class="reveal-up creative-tagline">Curiosity. Trust. Different perspectives. One shared ambition.</h3>
+            <p class="reveal-up subtle-text">The brand guidelines emphasize shared ideas, energy, and purpose—moving stronger together as one team.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. VISION -->
+      <section class="vision-section dark-bg pinned-section">
+        <!-- Base Dark Layer -->
+        <div class="vision-base-layer">
+          <div class="vision-words-container">
+            <div class="vision-word">BEYOND</div>
+            <div class="vision-word">YOUR</div>
+            <div class="vision-word">PERCEPTI<span class="portal-o">O</span>N</div>
+          </div>
+        </div>
+
+        <!-- Spotlight Revealed Layer -->
+        <div class="vision-spotlight-layer">
+          <video src="/videos/tantra-ad.mp4" autoplay loop muted playsinline class="spotlight-video"></video>
+          <div class="vision-words-container spotlight-text">
+            <div class="vision-word">BEYOND</div>
+            <div class="vision-word">YOUR</div>
+            <div class="vision-word">PERCEPTI<span class="portal-o">O</span>N</div>
+          </div>
+        </div>
+        <div class="vision-outro">
+          <p>The obvious is rarely enough.</p>
+          <p>We look further. Think deeper. Move earlier.</p>
+          <p>See opportunities before they become trends.</p>
+          <p>Vision beyond perception isn't a slogan. It's how we create tomorrow.</p>
+        </div>
+      </section>
+
+      <!-- 13. GLOBAL -->
+      <section class="global-section">
+        <div class="global-pattern-bg"></div>
+        <div class="global-content reveal-up">
+          <div class="global-intro">
+            <h2>Movement has no borders.</h2>
+            <p>Different cities. Different cultures. Different industries. One philosophy.</p>
+          </div>
+          <div class="global-outro">
+            <p>Ideas travel. Impact grows. Movement continues.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14. FINAL CTA -->
+      <section class="cta-section dark-bg">
+        <div class="cta-content">
+          <h2 class="massive-text">What will<br>you move?</h2>
+          <div class="cta-list">
+            <div class="reveal-up">The next idea.</div>
+            <div class="reveal-up">The next business.</div>
+            <div class="reveal-up">The next culture shift.</div>
+            <div class="reveal-up">The next generation.</div>
+            <div class="reveal-up">The next impossible thing.</div>
+          </div>
+          <h2 class="massive-text secondary">Let's move.<br>Together.</h2>
+        </div>
+      </section>
+
+      <!-- 15. FOOTER -->
+      <footer class="site-footer">
+        <div class="footer-top">
+          <h3>TANTRA&reg;</h3>
+          <p>We Move&reg;.</p>
+        </div>
+        <div class="footer-middle">
+          <span>Ideas.</span>
+          <span>Culture.</span>
+          <span>Strategy.</span>
+          <span>Growth.</span>
+          <span>Beyond Limits.</span>
+        </div>
+        <div class="footer-bottom">
+          <div class="magnetic"><a href="mailto:hello@tantra.com">hello@tantra.com</a></div>
+          <div class="footer-legal">&copy; 2025 TAИTRA. All rights reserved.</div>
+        </div>
+      </footer>
+
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
